@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Para la mejor</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Fuente -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+<div id="appWrapper"></div>
+    <canvas id="galaxyCanvas"></canvas>
+
+<div class="center-container">
+
+    <button id="heartButton">
+        ❤️
+    </button>
+
+    <p class="click-text">CLICK AQUÍ</p>
+
+</div>
+
+    <canvas id="loveRain"></canvas>
+<!-- ESCENA DEL ÁRBOL -->
+<div id="treeScene">
+
+    <canvas id="treeCanvas"></canvas>
+
+<!-- CARTA -->
+    <div class="contenedor">
+        <div class="envoltura-sobre">
+            <div class="sobre">
+                <div class="carta">
+                    <div class="contenido">
+                    <span id="typedText"></span>
+                    <span class="cursor">|</span>
+                    <!-- 🔥 BOTÓN AUDIO -->
+                    <button id="voiceBtn">
+                        🎙 Escúchame
+                    </button>
+
+                    <!-- 🔥 AUDIO -->
+                    <audio id="voiceAudio"
+                        src="musica/audio.mp3">
+    </audio>
+                </div>
+                </div>
+            </div>
+            <div class="corazon"></div>
+            <div class="solapa-derecha"></div>
+            <div class="solapa-izquierda"></div>
+        </div>
+    </div>
+
+</div>
+
+<!-- =========================
+     MUSIC PLAYER (LIMPIO)
+========================= -->
+<div id="musicPlayer">
+
+    <!-- BOTÓN -->
+    <button id="musicToggle">▶</button>
+
+    <!-- PANEL -->
+    <div id="playerPanel">
+
+        <div class="player-top">
+            <button id="minimizeBtn">▾</button>
+
+    <div class="song-info">
+        <p id="songTitle">Nombre canción</p>
+        <span id="songArtist">Artista</span>
+    </div>
+
+            <button id="playlistBtn">☰</button>
+        </div>
+
+        <input type="range" id="progressBar" value="0">
+
+        <div class="player-controls">
+            <button id="prevBtn">⏮</button>
+            <button id="playBtn">⏸</button>
+            <button id="nextBtn">⏭</button>
+        </div>
+
+        <div class="volume-container">
+            <span>🔊</span>
+            <input type="range" id="volumeBar" min="0" max="1" step="0.01" value="0.15">
+        </div>
+
+<!-- PLAYLIST -->
+<div id="playlist">
+
+    <div class="song active"
+        data-src="musica/Mon Laferte - My One And Only Love (Official Lyric Video) ft. Natália Lafourcade, Silvana Estrada - MonLaferteVEVO.mp3">
+        My One And Only Love
+        <div>Mon Laferte</div>
+    </div>
+
+    <div class="song"
+        data-src="musica/Mon Laferte - Amor Completo - MonLaferteVEVO.mp3">
+        Amor Completo
+        <div>Mon Laferte</div>
+    </div>
+
+    <div class="song"
+        data-src="musica/Elvis Presley - Can't Help Falling in Love (Lyrics) - 7clouds.mp3">
+        Can't Help Falling In Love
+        <div>Elvis Presley</div>
+    </div>
+
+    <div class="song"
+        data-src="musica/Amor Mio - Frank Sark.mp3">
+        Amor Mio
+        <div>Frank Sark</div>
+    </div>
+
+    <div class="song"
+        data-src="musica/Micro TDH - Cafuné (Vídeo Oficial) - Micro TDH.mp3">
+        Cafuné
+        <div>Micro TDH</div>
+    </div>
+
+    <div class="song"
+        data-src="musica/MILO J - M.A.I (Video Oficial) - MILO J.mp3">
+        M.A.I
+        <div>Milo J</div>
+    </div>
+
+    <div class="song"
+        data-src="musica/MILO J - TU MANTA (Video Oficial) - MILO J.mp3">
+        Tu Manta
+        <div>Milo J</div>
+    </div>
+
+        <div class="song"
+        data-src="musica/América Sierra - Porque El Amor Manda ft. 3BallMTY - AmericaSierraVEVO.mp3">
+        Porque El Amor Manda
+        <div>América Sierra</div>
+        </div>
+
+    <div class="song"
+        data-src="musica/María José - El Amor Manda - MariaJoseVEVO.mp3">
+        El Amor Manda
+        <div>María José</div>
+    </div>
+
+    <div class="song"
+        data-src="musica/Adolescent's Orquesta - Virgen (Letra Oficial) - Adolescent's Orquesta.mp3">
+        Virgen
+        <div>Adolescent's Orquesta</div>
+    </div>
+
+    <div class="song"
+        data-src="musica/FUERZA REGIDA - NO ME DEJES NUNCA (VIDEO OFICIAL) - FUERZA REGIDA.mp3">
+        No Me Dejes Nunca
+        <div>Fuerza Regida</div>
+    </div>
+
+    <div class="song"
+        data-src="musica/Sergio Vega - Dueño De Ti (Video) - SergioVegaVEVO.mp3">
+        Dueño De Ti
+        <div>Sergio Vega</div>
+    </div>
+</div>
+
+
+</div>
+
+    <!-- MINI -->
+    <div id="miniPlayer">
+
+        <span id="miniTime">0:00</span>
+
+        <div class="mini-info">
+            <span id="miniTitle">Nombre</span>
+            <span id="miniArtist">Artista</span>
+        </div>
+
+        <button id="miniPlay">⏸</button>
+
+    </div>
+
+<audio id="audio-control"></audio>
+
+
+
+</div>
+</div>
+    <!-- JS -->
+    <script src="java.js"></script>
+</body>
+</html>
